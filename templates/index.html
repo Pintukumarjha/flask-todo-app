@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<a href="/add">➕ Add New Task</a>
+<br><br>
+
+{% for task in tasks %}
+<div class="task {% if task.status == 'completed' %}completed{% endif %}">
+    <strong>{{ task.title }}</strong><br>
+    {{ task.description }}<br>
+
+    {% if task.due_date %}
+        Due: {{ task.due_date }}
+    {% endif %}
+    <br><br>
+
+    <span class="badge {{ task.status }}">
+        {{ task.status }}
+    </span>
+
+    <div class="actions">
+        {% if task.status != "completed" %}
+        <form method="post" action="/complete/{{ task.id }}" style="display:inline;">
+            <button class="complete">Mark Complete</button>
+        </form>
+        {% endif %}
+
+        <a href="/edit/{{ task.id }}">
+                <button>Edit</button>
+        </a>
+
+
+        <form method="post" action="/delete/{{ task.id }}" style="display:inline;">
+            <button class="delete">Delete</button>
+        </form>
+    </div>
+</div>
+{% else %}
+<p>No tasks found.</p>
+{% endfor %}
+{% endblock %}

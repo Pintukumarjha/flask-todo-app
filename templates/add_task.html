@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Task</h2>
+
+<form method="post">
+    <label>Title:</label><br>
+    <input type="text" name="title" required><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <label>Due Date:</label><br>
+    <input type="date" name="due_date"><br><br>
+
+    <button type="submit">Add Task</button>
+</form>
+
+<br>
+<a href="/">⬅ Back to Task List</a>
+{% endblock %}
